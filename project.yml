@@ -17,15 +17,25 @@ targets:
     dependencies:
       - package: Supabase
         product: Supabase
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: MyTM Club
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        # Registers the custom scheme so the Supabase Google OAuth redirect
+        # (app.mytmclub.ios://auth-callback) returns into the app.
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: app.mytmclub.ios
+            CFBundleURLSchemes:
+              - app.mytmclub.ios
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.mytmclub.ios
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_CFBundleDisplayName: MyTM Club
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-        SWIFT_EMIT_LOC_STRINGS: YES

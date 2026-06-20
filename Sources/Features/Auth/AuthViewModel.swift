@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Foundation
 import Supabase
 
@@ -20,11 +21,27 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    /// Google Sign-In. Real OAuth flow is wired once a Google client is configured
-    /// in the local `supabase/config.toml` ([auth.external.google]); see Phase 1 notes.
+    /// Google Sign-In via Supabase OAuth. Presents an `ASWebAuthenticationSession`
+    /// (handled inside the SDK), then redirects back through `oauthRedirectURL`.
+    /// The resulting session also arrives via `authStateChanges` in `bootstrap()`.
+    /// Requires the Google provider to be enabled in the Supabase project and the
+    /// redirect URL allow-listed there.
     func signInWithGoogle() async {
-        errorMessage =
-            "Google sign-in isn't configured yet — add a Google OAuth client to the local Supabase config to enable it."
+        errorMessage = nil
+        do {
+            _ = try await auth.signInWithOAuth(
+                provider: .google,
+                redirectTo: AppConfig.oauthRedirectURL
+            )
+        } catch is CancellationError {
+            // User dismissed the web sheet — not an error worth surfacing.
+        } catch {
+            // ASWebAuthenticationSession cancellation also comes through here.
+            if (error as NSError).code == ASWebAuthenticationSessionError.canceledLogin.rawValue {
+                return
+            }
+            errorMessage = error.localizedDescription
+        }
     }
 
     func signOut() async {

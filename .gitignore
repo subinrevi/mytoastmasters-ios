@@ -7,6 +7,7 @@ xcuserdata/
 
 # XcodeGen output (generated from project.yml)
 *.xcodeproj
+Sources/Info.plist
 
 # Swift Package Manager
 .swiftpm/
